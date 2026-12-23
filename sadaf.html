@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="uz" data-s="atirgul">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sadaf atirlari</title>
+<meta name="claude:search" content="Interactive 3D product website for a fictional Uzbek perfume brand, Sadaf. A shell-shaped glass bottle with a pearl cap turns, sprays and comes apart as you scroll; choosing one of four scents (rose, night, amber, mint) recolours the whole page. Includes scent notes, sizes and a sample basket. Also: 3D perfume landing page, atir sayti, product showcase.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400..700&family=Jost:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light;--c1:#f7cdd1;--c2:#d9798c;--ink:#4d0d20;--on:#fff4f3;--deep:#8f1d3c;--pale:#fbe6e6}
+[data-s=tun]{color-scheme:dark;--c1:#3550b8;--c2:#0a1138;--ink:#eef1ff;--on:#0a1138;--deep:#c9d3ff;--pale:#111a4c}
+[data-s=anbar]{--c1:#f8c36b;--c2:#c26a1c;--ink:#3f1a02;--on:#fff3dd;--deep:#7a3405;--pale:#fde5bb}
+[data-s=yalpiz]{--c1:#c9ead0;--c2:#58a783;--ink:#07352a;--on:#effbf1;--deep:#0c5a45;--pale:#e0f4e3}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--c2);color:var(--ink);font:400 17px/1.5 Jost,"Segoe UI",sans-serif;overflow-x:clip;transition:color .6s}
+h1,h2,h3{font-family:"Bodoni Moda",Didot,serif;font-weight:500;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(34px,5vw,52px)}p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.pill{border:0;border-radius:99px;min-height:50px;padding:0 26px;background:var(--ink);color:var(--on);font-weight:500;transition:background .6s,color .6s,transform .15s}
+.pill:active{transform:scale(.97)}.line{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#gl{position:fixed;inset:0;width:100%;height:100lvh;display:block;opacity:0;transition:opacity .8s;touch-action:pan-y}#gl.on{opacity:1}
+nav{position:absolute;z-index:3;top:0;left:0;right:0;display:flex;align-items:center;gap:26px;padding:16px max(5vw,18px)}
+nav b{font:600 25px "Bodoni Moda",Didot,serif;margin-right:auto}nav a{color:inherit;text-decoration:none;padding:11px 0}
+#bag{border:0;background:none;padding:11px 0;font-weight:500}
+@media(max-width:640px){nav a{display:none}}
+#hero{position:relative;height:100svh;min-height:600px;pointer-events:none}
+#hero button,#hero .sw{pointer-events:auto}
+.say{position:absolute;left:max(5vw,18px);bottom:max(4vh,26px);max-width:370px}
+.nm{display:flex;align-items:baseline;justify-content:space-between;gap:14px;margin-bottom:8px}.nm span{font-size:20px;font-weight:500;white-space:nowrap}
+.say h1{font-size:clamp(34px,4.2vw,50px)}.say p{margin-bottom:16px}
+.act{display:flex;gap:10px;flex-wrap:wrap}
+.sw{display:flex;gap:12px;margin-bottom:16px}
+.sw button{width:48px;height:48px;border-radius:50%;border:3px solid transparent;background:radial-gradient(circle at 34% 28%,#fff9 0 9%,#fff0 30%),var(--k);background-clip:padding-box;box-shadow:0 0 0 0 var(--ink);transition:box-shadow .3s}
+.sw button[aria-pressed=true]{box-shadow:0 0 0 2px var(--ink)}
+@media(max-width:760px){.say{right:18px;max-width:none}.act .pill{flex:1;padding:0 12px}}
+</style>
+<canvas id="gl" aria-label="Aylanadigan 3D atir flakoni"></canvas>
+<nav><b>Sadaf</b><a href="#ichi">Ichi</a><a href="#hid">Hidi</a><a href="#olish">Hajmi</a><button id="bag">Savat: 0</button></nav>
+<header id="hero">
+  <div class="say">
+    <div class="sw" role="group" aria-label="Hidni tanlang"></div>
+    <div class="nm"><h1 id="nm">Atirgul</h1><span id="pr">420 000 so‘m</span></div>
+    <p id="ds">Shudringli tong atirguli, ozgina malina va oq mushk.</p>
+    <div class="act"><button class="pill" id="buy">Hajm tanlash</button><button class="pill line" id="spray">Purkab ko‘rish</button></div>
+  </div>
+</header>
+
+<style>
+#ichi{height:340vh;position:relative;pointer-events:none}
+.pin{position:sticky;top:0;height:100svh;overflow:hidden}
+.pin h2{position:absolute;left:max(5vw,18px);top:78px;transition:opacity .4s}
+.tag{position:absolute;left:0;top:0;width:min(40vw,290px);opacity:0;will-change:transform}
+.tag h3{font-size:clamp(20px,2.3vw,29px);margin-bottom:3px}.tag p{font-size:15px;line-height:1.35}
+.tag::before{content:"";position:absolute;right:calc(100% + 8px);top:13px;width:var(--w,40px);height:1.5px;background:currentColor;opacity:.65}
+</style>
+<section id="ichi"><div class="pin"><h2>Flakon ichida</h2>
+  <div class="tag"><h3>Marvarid qopqoq</h3><p>Yorug‘likka qarab rangi o‘zgaradi</p></div>
+  <div class="tag"><h3>Purkagich</h3><p>Oltinrang bo‘yin va mayin tuman</p></div>
+  <div class="tag"><h3>Chig‘anoq shisha</h3><p>O‘n bitta qirra, har biri nur sindiradi</p></div>
+  <div class="tag"><h3>Atir suvi</h3><p id="liq">Atirgul moyi, 18% quyuqlikda</p></div>
+</div></section>
+
+<style>
+main{position:relative;z-index:2;background:var(--pale);transition:background .6s}
+.band{padding:clamp(52px,8vw,104px) max(5vw,18px)}.in{max-width:1180px;margin:auto}
+#hid .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:clamp(26px,5vw,80px)}
+.nt{padding:20px 0 24px;border-top:1.5px solid var(--ink)}.nt h3{font-size:clamp(26px,3.4vw,40px);margin:2px 0 14px}
+.bar{height:16px;border-radius:9px;background:color-mix(in srgb,var(--ink) 13%,transparent)}.bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--c2),var(--deep));transition:width .8s cubic-bezier(.2,.8,.2,1),margin .8s}
+.ax{display:flex;justify-content:space-between;font-size:15px;padding-top:6px}
+@media(max-width:760px){#hid .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main>
+<section class="band" id="hid"><div class="in">
+  <div><h2>Kun bo‘yi o‘zgarib boradi</h2><p style="margin-top:16px;max-width:34ch">Bir purkashdan keyin hid uch bosqichda ochiladi. Chiziqlar har bosqich taxminan qachon sezilishini ko‘rsatadi.</p></div>
+  <div id="notes"></div>
+</div></section>
+
+<style>
+#rang{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+#rang button{border:0;text-align:left;min-height:clamp(210px,30vw,380px);padding:22px;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;position:relative;overflow:hidden}
+#rang svg{overflow:visible;position:absolute;right:-12%;top:-8%;width:86%;opacity:.5;transition:transform .6s}#rang button:hover svg{transform:rotate(-8deg) scale(1.05)}
+#rang b{font:500 clamp(28px,3.4vw,44px)/1 "Bodoni Moda",Didot,serif;position:relative}#rang span{position:relative}
+@media(max-width:760px){#rang{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section id="rang" aria-label="To‘rtta hid"></section>
+
+<style>
+#olish{background:var(--deep);color:var(--pale);transition:background .6s,color .6s}
+#olish .in{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:end}
+.sz{display:flex;gap:10px;margin-top:26px}.sz button{flex:1;border:1.5px solid currentColor;background:none;border-radius:20px;padding:16px 8px;font-size:18px;display:grid;justify-items:center;align-content:end;gap:10px;min-height:170px}
+.sz button[aria-pressed=true]{background:var(--pale);color:var(--deep)}.sz svg{fill:currentColor}
+.tot{font:500 clamp(42px,6.4vw,76px)/1 "Bodoni Moda",Didot,serif;white-space:nowrap}
+.qt{display:flex;align-items:center;gap:8px;margin:18px 0}.qt button{width:48px;height:48px;border-radius:50%;border:1.5px solid;background:none;font-size:23px;line-height:1}.qt output{min-width:44px;text-align:center;font-size:21px}
+#olish .pill{background:var(--pale);color:var(--deep);width:100%}#olish :focus-visible{outline-color:var(--pale)}#msg{min-height:26px;margin-top:10px}
+footer{background:var(--ink);color:var(--on);transition:background .6s,color .6s}footer .in{display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-between;align-items:end}footer b{font:500 clamp(60px,15vw,190px)/.8 "Bodoni Moda",Didot,serif}
+@media(max-width:760px){#olish .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="olish"><div class="in">
+  <div><h2>Hajmini tanlang</h2><div class="sz" role="group" aria-label="Hajm"></div></div>
+  <div><div id="what">Atirgul, 50 ml</div><div class="tot" id="tot">420 000</div><div>so‘m</div>
+    <div class="qt"><button id="mi" aria-label="Kamaytirish">−</button><output id="q">1</output><button id="pl" aria-label="Ko‘paytirish">+</button></div>
+    <button class="pill" id="add">Savatga qo‘shish</button><p id="msg" role="status"></p></div>
+</div></section>
+<footer class="band"><div class="in"><b>Sadaf</b><p style="max-width:34ch">Bu namuna sayt: Sadaf to‘qima brend, narxlar misol uchun, buyurtma qabul qilinmaydi.</p></div></footer>
+</main>
+
+<script type="module">
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const S={
+ atirgul:{n:'Atirgul',d:'Shudringli tong atirguli, ozgina malina va oq mushk.',l:'Atirgul moyi, 18% quyuqlikda',k:'#dc3d63',bg:['#f9d3d6','#d4738a'],w:'#e88fa1',liq:'#ff5f86',deep:'#d3204f',t:['Malina va bergamot','Damashq atirguli','Oq mushk va sandal']},
+ tun:{n:'Tun',d:'Yomg‘irdan keyingi tungi bog‘: yasmin, tutatqi, sovuq havo.',l:'Yasmin moyi, 22% quyuqlikda',k:'#2a45c4',bg:['#3c58c6','#080e30'],w:'#6f8bff',liq:'#5f86ff',deep:'#1c3fe0',t:['Qora qarag‘at','Tungi yasmin','Tutatqi va vanil']},
+ anbar:{n:'Anbar',d:'Iliq asal, zafaron va quyoshda qizigan yog‘och.',l:'Anbar va zafaron, 20% quyuqlikda',k:'#dd8415',bg:['#fbcf80','#bf661b'],w:'#f0a040',liq:'#ffa62e',deep:'#d96a00',t:['Apelsin po‘sti va zafaron','Asal va dolchin','Anbar va kedr']},
+ yalpiz:{n:'Yalpiz',d:'Tog‘ yalpizi, limon po‘sti va ho‘l o‘tning salqini.',l:'Yalpiz moyi, 14% quyuqlikda',k:'#249a6c',bg:['#d3f0d8','#4f9f7c'],w:'#84c9a2',liq:'#3fd39a',deep:'#0f9d68',t:['Yalpiz va limon','Ko‘k choy bargi','Vetiver va mox']}
+},K=Object.keys(S),P={30:290000,50:420000,100:690000};
+const fmt=n=>String(n).replace(/\B(?=(\d{3})+$)/g,' ');
+let cur='atirgul',ml=50,q=1,bag=0,onPick=()=>{};
+const shell=(r=11)=>{let o='';for(let i=0;i<r;i++){const a=(-58+116*i/(r-1))*Math.PI/180,L=88*(1-.3*(a/1.012)**2);o+=`<path d="M50 6Q${50+Math.sin(a-.07)*L*.6} ${6+Math.cos(a-.07)*L*.6} ${50+Math.sin(a-.05)*L} ${6+Math.cos(a-.05)*L}A5 5 0 0 0 ${50+Math.sin(a+.05)*L} ${6+Math.cos(a+.05)*L}Q${50+Math.sin(a+.07)*L*.6} ${6+Math.cos(a+.07)*L*.6} 50 6Z"/>`}return o};
+$('.sw').innerHTML=K.map(k=>`<button data-k="${k}" style="--k:${S[k].k}" aria-label="${S[k].n}"></button>`).join('');
+$('#rang').innerHTML=K.map(k=>`<button data-k="${k}" style="background:linear-gradient(${S[k].bg[0]},${S[k].bg[1]});color:${k==='tun'?'#eef1ff':'#2a0d08'}"><svg viewBox="0 0 100 100" fill="${S[k].k}">${shell()}</svg><b>${S[k].n}</b><span>${S[k].t[1]}</span></button>`).join('');
+$('.sz').innerHTML=Object.keys(P).map(m=>`<button data-m="${m}"><svg viewBox="0 0 100 118" width="${{30:44,50:58,100:76}[m]}"><circle cx="50" cy="15" r="15"/><g transform="translate(0 24)">${shell()}</g></svg>${m} ml</button>`).join('');
+function ui(){const s=S[cur];document.documentElement.dataset.s=cur;$('#nm').textContent=s.n;$('#ds').textContent=s.d;$('#liq').textContent=s.l;
+ $$('.sw button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===cur));$$('.sz button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.m===ml));
+ const T=[['Birinchi 30 daqiqa',0,8],['Keyingi 4 soat',6,50],['Kechgacha',46,54]];
+ if(!$('#notes').children.length)$('#notes').innerHTML=T.map(t=>`<div class="nt">${t[0]}<h3></h3><div class="bar"><i style="width:${t[2]}%;margin-left:${t[1]}%"></i></div></div>`).join('')+'<div class="ax"><span>Purkash</span><span>4 soat</span><span>8 soat</span></div>';
+ $$('.nt h3').forEach((h,i)=>h.textContent=s.t[i]);
+ $('#pr').textContent=`${fmt(P[ml])} so‘m`;$('#what').textContent=`${s.n}, ${ml} ml`;$('#tot').textContent=fmt(P[ml]*q);$('#q').textContent=q;$('#bag').textContent=`Savat: ${bag}`}
+const go=e=>e.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+function pick(k){if(k===cur)return;const p=cur;cur=k;$('#msg').textContent='';ui();onPick(k,p)}
+$('.sw').onclick=e=>{const b=e.target.closest('button');b&&pick(b.dataset.k)};
+$('#rang').onclick=e=>{const b=e.target.closest('button');if(b){pick(b.dataset.k);go($('#hero'))}};
+$('.sz').onclick=e=>{const b=e.target.closest('button');if(b){ml=+b.dataset.m;ui()}};
+$('#mi').onclick=()=>{q=Math.max(1,q-1);ui()};$('#pl').onclick=()=>{q=Math.min(9,q+1);ui()};
+$('#add').onclick=()=>{bag+=q;ui();$('#msg').textContent=`${S[cur].n} savatga qo‘shildi`};
+$('#buy').onclick=$('#bag').onclick=()=>go($('#olish'));
+ui();
+
+// ---------- 3D sahna ----------
+const T=await import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js');
+{
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,cv=$('#gl');
+const R=new T.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'});R.toneMapping=T.NeutralToneMapping;R.toneMappingExposure=1.05;R.transmissionResolutionScale=.7;
+const sc=new T.Scene(),cam=new T.PerspectiveCamera(30,1,.1,60);
+// studiya yorug'ligi
+{const e=new T.Scene();e.background=new T.Color(0x57504e);const b=(x,y,z,w,h,k,c=0xffffff)=>{const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({color:new T.Color(c).multiplyScalar(k),side:2}));m.position.set(x,y,z);m.lookAt(0,0,0);e.add(m)};
+b(-6,2,3,2.4,9,9);b(6,1,2,1.2,9,8,0xfff0dd);b(0,8,1,7,3,7);b(2.5,3,8,2,2,5);b(0,-7,2,9,3,1.4);b(-3,0,-8,3,8,4);b(4,-1,-7,1,8,5);sc.environment=new T.PMREMGenerator(R).fromScene(e,.015).texture}
+// fon: gradient, katta so'z, doira bo'lib almashish
+const word=t=>{const c=document.createElement('canvas');c.width=2048;c.height=640;const x=c.getContext('2d');x.font='600 600px "Bodoni Moda",Didot,serif';const w=x.measureText(t).width;x.setTransform(2020/w,0,0,1.42,14,0);x.fillStyle='#fff';x.fillText(t,0,440);const tx=new T.CanvasTexture(c);tx.anisotropy=4;return tx};
+await Promise.race([Promise.all([document.fonts.load('600 60px "Bodoni Moda"','ATIRGUL'),document.fonts.load('500 60px "Bodoni Moda"')]),new Promise(r=>setTimeout(r,2500))]);
+for(const k of K)S[k].tx=word(S[k].n.toUpperCase());
+const C=h=>new T.Color(h),U={a1:{value:C(S.atirgul.bg[0])},a2:{value:C(S.atirgul.bg[1])},aw:{value:C(S.atirgul.w)},at:{value:S.atirgul.tx},b1:{value:C(S.atirgul.bg[0])},b2:{value:C(S.atirgul.bg[1])},bw:{value:C(S.atirgul.w)},bt:{value:S.atirgul.tx},r:{value:9},asp:{value:1},ctr:{value:new T.Vector2(.5,.55)},box:{value:new T.Vector4(.5,.6,.94,.3)},wo:{value:1}};
+const bg=new T.Mesh(new T.PlaneGeometry(2,2),new T.ShaderMaterial({uniforms:U,depthTest:false,depthWrite:false,vertexShader:'varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,1.,1.);}',fragmentShader:`varying vec2 v;uniform vec3 a1,a2,aw,b1,b2,bw;uniform sampler2D at,bt;uniform float r,asp,wo;uniform vec2 ctr;uniform vec4 box;
+vec3 side(vec3 c1,vec3 c2,vec3 w,sampler2D t,float off){vec2 p=(v-ctr)*vec2(asp,1.);vec3 c=mix(c1,c2,smoothstep(.05,.95,length(p)));vec2 q=(v-box.xy)/box.zw+.5;q.y-=off;float k=0.;if(q.x>0.&&q.x<1.&&q.y>0.&&q.y<1.)k=texture2D(t,q).a;return mix(c,w,k*wo);}
+void main(){vec2 p=(v-ctr)*vec2(asp,1.);float d=length(p),e=r*(1.+.05*cos(atan(p.y,p.x)*11.));float o=clamp(1.-r*1.1,0.,1.);
+vec3 A=side(a1,a2,aw,at,0.),B=side(b1,b2,bw,bt,-o*.25);vec3 c=mix(A,B,smoothstep(e,e-.006,d));c+=.5*smoothstep(.012,0.,abs(d-e));gl_FragColor=vec4(c,1.);
+#include <colorspace_fragment>
+}`}));bg.frustumCulled=false;bg.renderOrder=-9;sc.add(bg);
+// chig'anoq shakli: bo'yindan pastga yoyilgan qirralar
+function fan(L,F,D,s0,rib,na=150,nb=70){const pos=[],idx=[],map=new Map(),id=(x,y,z)=>{const k=`${Math.round(x*2e3)},${Math.round(y*2e3)},${Math.round(z*2e3)}`;if(!map.has(k)){map.set(k,pos.length/3);pos.push(x,y,z)}return map.get(k)};
+ const pt=(i,j,sg)=>{const u=Math.sin((i/na-.5)*Math.PI),f=F*u,b=-Math.PI/2+Math.PI*j/nb,s=(1+s0)/2+(1-s0)/2*Math.sin(b),c=Math.cos(f/F*Math.PI*5.5),rr=rib*Math.abs(c),l=L*(1-.3*u*u)*(1+rib*.32*Math.abs(c)-rib*.2);
+  const w=Math.pow(Math.max(0,1-Math.pow(Math.abs(u),3)),.5),t=Math.sqrt(Math.max(0,1-Math.pow(Math.abs(Math.sin(b)),2.6)));return id(s*l*Math.sin(f),-s*l*Math.cos(f),sg*D*w*t*(.72+.28*s)*(1+rr*(.2+s)-rib*.5))};
+ for(const sg of[1,-1])for(let i=0;i<na;i++)for(let j=0;j<nb;j++){const a=pt(i,j,sg),b=pt(i+1,j,sg),c=pt(i+1,j+1,sg),d=pt(i,j+1,sg);for(const t of[[a,c,b],[a,d,c]])if(t[0]!==t[1]&&t[1]!==t[2]&&t[0]!==t[2])idx.push(...(sg>0?t:[t[0],t[2],t[1]]))}
+ const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();return g}
+const gold=new T.MeshStandardMaterial({color:0xffd596,metalness:1,roughness:.24,envMapIntensity:1.35});
+const B=new T.Group();sc.add(B);
+const liqM=new T.MeshPhysicalMaterial({color:0xffffff,transmission:1,roughness:.02,ior:1.34,thickness:1.1,attenuationColor:C(S.atirgul.liq),attenuationDistance:1.5,specularIntensity:.6});
+const liq=new T.Mesh(fan(1.98,.93,.36,.2,.1,120,56),liqM);
+const glM=new T.MeshPhysicalMaterial({color:0xffffff,roughness:.03,metalness:0,ior:1.55,specularIntensity:1,transparent:true,depthWrite:false,envMapIntensity:1.5});
+glM.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace('#include <opaque_fragment>',`vec3 gs=totalSpecular;float fr=pow(1.-abs(dot(normal,normalize(vViewPosition))),2.2);float ga=clamp(.05+fr*.5+max(gs.r,max(gs.g,gs.b))*.85,0.,1.);outgoingLight=gs*1.15+vec3(.95,.97,1.)*fr*.32;diffuseColor.a=ga;
+#include <opaque_fragment>`)};
+const gg=fan(2.25,1.02,.52,.06,.17),glass=new T.Group();{const b=glM.clone();b.onBeforeCompile=glM.onBeforeCompile;b.side=T.BackSide;const m1=new T.Mesh(gg,b),m2=new T.Mesh(gg,glM);m1.renderOrder=1;m2.renderOrder=3;glass.add(m1,m2)}
+const lathe=(p,m)=>new T.Mesh(new T.LatheGeometry(p.map(a=>new T.Vector2(...a)),72),m);
+const pump=new T.Group();pump.add(lathe([[0,-.2],[.3,-.2],[.34,-.17],[.34,.02],[.31,.05],[.31,.09],[.35,.12],[.35,.2],[.31,.23],[.2,.24],[.2,.3],[.17,.33],[0,.33]],gold));
+{const n=lathe([[0,.3],[.15,.3],[.16,.32],[.16,.5],[.13,.54],[0,.54]],new T.MeshStandardMaterial({color:0xfff3e2,metalness:.3,roughness:.25}));const h=new T.Mesh(new T.CylinderGeometry(.035,.035,.04,20),new T.MeshStandardMaterial({color:0x3a2a1c}));h.rotation.x=Math.PI/2;h.position.set(0,.42,.155);
+ const t=new T.Mesh(new T.CylinderGeometry(.035,.035,1.5,16),new T.MeshStandardMaterial({color:0xfff8ee,roughness:.3}));t.position.y=-.9;pump.add(n,h,t)}
+const cap=new T.Group();{const m=new T.MeshPhysicalMaterial({color:0xfff6f2,roughness:.24,metalness:.08,emissive:0xffe4e0,emissiveIntensity:.12,clearcoat:1,clearcoatRoughness:.04,iridescence:1,iridescenceIOR:1.7,iridescenceThicknessRange:[300,520],sheen:.4,sheenColor:C('#ffd9e6')});const p=new T.Mesh(new T.SphereGeometry(.56,72,48),m);p.position.y=.62;p.scale.y=.97;
+ cap.add(p,lathe([[.3,.02],[.4,.02],[.43,.05],[.43,.14],[.38,.2],[.34,.22]],gold))}
+const plateC=document.createElement('canvas');plateC.width=512;plateC.height=320;const plateT=new T.CanvasTexture(plateC);plateT.colorSpace=T.SRGBColorSpace;plateT.anisotropy=4;
+function plateDraw(){const x=plateC.getContext('2d');x.clearRect(0,0,512,320);x.fillStyle='#2e1804';x.textAlign='center';x.font='600 104px "Bodoni Moda",Didot,serif';x.fillText('Sadaf',256,170);x.font='500 50px Jost,sans-serif';x.fillText(S[cur].n,256,238);plateT.needsUpdate=true}plateDraw();
+const plate=new T.Group();{const e=new T.Shape();e.absellipse(0,0,.43,.275,0,Math.PI*2);const g=new T.ExtrudeGeometry(e,{depth:.03,bevelEnabled:true,bevelSize:.025,bevelThickness:.02,bevelSegments:4,curveSegments:48});plate.add(new T.Mesh(g,new T.MeshStandardMaterial({color:0xffdca0,metalness:1,roughness:.36,envMapIntensity:1.4,emissive:0xc98f45,emissiveIntensity:.38})));const t=new T.Mesh(new T.PlaneGeometry(.84,.525),new T.MeshBasicMaterial({map:plateT,transparent:true}));t.position.z=.056;t.renderOrder=5;plate.add(t)}
+B.add(liq,glass,pump,cap,plate);
+// har hidning o'z bezagi
+const bend=(w,h,tip)=>{const g=new T.PlaneGeometry(1,1,10,12),p=g.attributes.position;for(let i=0;i<p.count;i++){const v=p.getY(i)+.5,u=p.getX(i)*2,ww=tip?Math.sin(Math.PI*Math.pow(v,.85))*w:Math.sqrt(Math.max(0,1-Math.pow(2*Math.pow(v,.75)-1,2)))*w*(.75+.4*v);p.setXYZ(i,u*ww,(v-.5)*h,(tip?-.12:.34)*u*u*w+.3*h*(v-.5)*(v-.5)*(tip?1:2)+(tip?.03*Math.abs(Math.sin(v*24+Math.abs(u)*5)):0))}g.computeVertexNormals();return g};
+const star=(()=>{const s=new T.Shape();for(let i=0;i<8;i++){const r=i%2?.055:.2,a=i*Math.PI/4;s[i?'lineTo':'moveTo'](Math.cos(a)*r,Math.sin(a)*r)}return new T.ExtrudeGeometry(s,{depth:.03,bevelSize:.012,bevelThickness:.015,bevelSegments:2})})();
+const rock=(()=>{const g=new T.IcosahedronGeometry(.15,1),p=g.attributes.position;for(let i=0;i<p.count;i++){const k=1+.17*Math.sin(p.getX(i)*31+p.getY(i)*17+p.getZ(i)*23);p.setXYZ(i,p.getX(i)*k,p.getY(i)*k*1.25,p.getZ(i)*k)}g.computeVertexNormals();return g})();
+const N=26,rn=(i,k)=>{const x=Math.sin(i*127.1+k*311.7)*43758.5;return x-Math.floor(x)},O=new T.Object3D(),dm={};
+for(const[k,g,m]of[['atirgul',bend(.17,.4,0),new T.MeshPhysicalMaterial({color:0xe2476c,roughness:.5,side:2,sheen:1,sheenColor:C('#ffb7c6'),envMapIntensity:.8})],['tun',star,new T.MeshStandardMaterial({color:0xf2f5ff,metalness:.55,roughness:.25,emissive:0x8fa6ff,emissiveIntensity:.45})],['anbar',rock,new T.MeshPhysicalMaterial({color:0xe87a08,roughness:.12,clearcoat:1,flatShading:true,emissive:0x8a3200,emissiveIntensity:.5})],['yalpiz',bend(.13,.46,1),new T.MeshPhysicalMaterial({color:0x2f9a55,roughness:.42,side:2,clearcoat:.5,envMapIntensity:.9})]]){const m1=new T.InstancedMesh(g,m,N);m1.frustumCulled=false;sc.add(m1);dm[k]={m:m1,s:k===cur?1:0}}
+// purkash tumani
+const PN=calm?0:420,pp=new Float32Array(PN*3).fill(99),pv=new Float32Array(PN*3),pl=new Float32Array(PN),pg=new T.BufferGeometry();pg.setAttribute('position',new T.BufferAttribute(pp,3));pg.setAttribute('l',new T.BufferAttribute(pl,1));
+const mist=new T.Points(pg,new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{h:{value:800}},vertexShader:'attribute float l;varying float a;uniform float h;void main(){vec4 m=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*m;a=l;gl_PointSize=h*(.05+.24*(1.-l))/-m.z*step(.001,l);}',fragmentShader:'varying float a;void main(){float d=length(gl_PointCoord-.5)*2.;gl_FragColor=vec4(1.,.98,.97,smoothstep(1.,0.,d)*a*a*.42);}'}));mist.frustumCulled=false;mist.renderOrder=8;sc.add(mist);
+// holat
+let low=1,slow=0,W=1,H=1,por=false,vh=1,t=0,last=0,ry=-.5,vry=0,tx=0,drag=null,wipe=9,spin=0,capUp=0,sprayT=-9,shot=0,liqF=null;
+const lA=C(S.atirgul.liq),mat=(a,b,k)=>a+(b-a)*k,ss=x=>{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x)};
+function size(){W=innerWidth;H=cv.clientHeight||innerHeight;R.setPixelRatio(Math.min(devicePixelRatio||1,(W<700?1.75:1.5)*low));R.setSize(W,H,false);cam.aspect=W/H;por=W/H<.95;cam.position.z=por?14.2:10.6;cam.updateProjectionMatrix();vh=2*cam.position.z*Math.tan(Math.PI/12);U.asp.value=W/H;mist.material.uniforms.h.value=R.domElement.height}
+addEventListener('resize',size);size();
+onPick=(k,p)=>{const a=S[p],b=S[k];for(const[x,y]of[['a',a],['b',b]]){U[x+'1'].value.set(y.bg[0]);U[x+'2'].value.set(y.bg[1]);U[x+'w'].value.set(y.w);U[x+'t'].value=y.tx}wipe=calm?9:0;if(!calm)spin+=Math.PI*2;setTimeout(plateDraw,calm?0:350)};
+cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,x0:e.clientX,t:performance.now()};cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(drag){vry=(e.clientX-drag.x)*.009;ry+=vry;drag.x=e.clientX}else tx=(e.clientX/W-.5)*.25});
+cv.addEventListener('pointerup',e=>{if(drag&&Math.abs(e.clientX-drag.x0)<6&&performance.now()-drag.t<350)puff();drag=null});cv.addEventListener('pointercancel',()=>drag=null);
+let ac;function puff(){if(calm||t-sprayT<1.6)return;sprayT=t;shot=0;try{ac=ac||new AudioContext();ac.resume();const n=ac.sampleRate*.5,b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.min(i/900,1)*Math.exp(-i/n*5);const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();f.type='highpass';f.frequency.value=3200;g.gain.value=.16;s.buffer=b;s.connect(f).connect(g).connect(ac.destination);s.start(ac.currentTime+.42)}catch{}}
+$('#spray').onclick=puff;
+const tags=$$('.tag'),ich=$('#ichi'),ih=ich.querySelector('h2'),v3=new T.Vector3();
+function frame(dt){t+=dt;
+ const y=scrollY,top=ich.offsetTop,len=ich.offsetHeight-innerHeight,p=(y-top)/len,ex=ss((p+.06)/.34)*(1-ss((p-.84)/.2)),mv=ss((y/top))*(1-ss((p-.86)/.2));
+ wipe=Math.min(9,wipe+dt*(1.1+wipe*2.2));U.r.value=wipe;U.wo.value=1-.8*ex;
+ // kamera va joylashuv
+ const sB=(por?1.02:.98)*(1-ex*(por?.4:.38)),bx=por?mat(0,-.82,mv):mat(0,-1.15,mv),by=por?mat(1.12,-.1,mv):mat(.38,.0,mv);
+ if(!drag){ry+=vry;vry*=.94;if(!calm)ry+=dt*.12*(1-ex*.3)}const sway=Math.round((ry)/(Math.PI*2))*Math.PI*2;if(!drag&&y<innerHeight*.6)ry+=(sway+Math.sin(t*.5)*.42-ry)*Math.min(1,dt*1.1);
+ spin*=Math.exp(-dt*3.4);if(spin<.002)spin=0;
+ B.scale.setScalar(sB);B.position.set(bx,by+(calm?0:.045*Math.sin(t*1.2)),0);B.rotation.set(.06+.05*Math.sin(t*.7)*(calm?0:1),ry+tx-spin+ex*.5+p*0,ex*-.05);
+ const a=t-sprayT,lift=a<2.2?ss(a/.3)*(1-ss((a-1.45)/.5)):0,press=a>.38&&a<.8?Math.sin((a-.38)/.42*Math.PI):0;
+ cap.position.set(lift*(1-ex)*(por?.72:.95),.27+lift*(1-ex)*.62+ex*1.62,0);cap.rotation.z=-lift*(1-ex)*.5;pump.position.set(0,.06-press*.03+ex*1.02,0);
+ glass.position.y=ex*-.2;liq.position.y=-.1-ex*2.1;liq.position.z=0;plate.position.set(0,-.98-ex*.2,.6+ex*.4);
+ U.box.value.set(.5,por?.655:.62,.95,por?.27:.52);v3.set(bx,by-.6*sB,0).project(cam);U.ctr.value.set(v3.x*.5+.5,v3.y*.5+.5);
+ lA.lerp(C(S[cur].liq),Math.min(1,dt*4));liqM.attenuationColor.copy(lA);
+ // bezaklar
+ const vw=vh*cam.aspect;for(const k of K){const d=dm[k];d.s+=((k===cur?1:0)-d.s)*Math.min(1,dt*(k===cur?2.6:6));d.m.visible=d.s>.01;if(!d.m.visible)continue;for(let i=0;i<N;i++){const an=i*2.4+t*.05*(calm?0:1)+(1-d.s)*1.4,ra=(.36+.75*rn(i,1))*(1+(1-d.s)*.6),z=-2.6+5.4*rn(i,2),big=.55+rn(i,3)*.85+(z>1.8?.35:0);O.position.set(Math.cos(an)*ra*Math.max(vw,2.6)*.62,((rn(i,4)*1.3-.65)*vh+(calm?0:t*.05*(1+rn(i,5)))+vh*.7)%(vh*1.4)-vh*.7+Math.sin(t*.6+i)*.06,z);
+   if(Math.abs(O.position.x-bx)<1.15&&z>-.8)O.position.z=-1.8-rn(i,6);O.rotation.set(i*1.7+t*.3*(rn(i,7)-.3),i*2.9+t*.34*(rn(i,8)-.5),i+t*.12);const yy=O.position.y/vh,xx=O.position.x/vw,clear=(por?ss((yy+.27)/.08):Math.max(ss((yy+.12)/.08),ss((xx+.1)/.08)))*(1-mv)+mv*(1-ss((xx-.0)/.06));O.scale.setScalar(big*d.s*clear*(por?.95:.9)*(1-.35*ex)+1e-5);O.updateMatrix();d.m.setMatrixAt(i,O.matrix)}d.m.instanceMatrix.needsUpdate=true}
+ // tuman
+ if(a>.4&&a<.85&&PN){const o=v3.set(0,.42,.2);pump.localToWorld(o);const q=B.quaternion,n=Math.round(dt*820);for(let j=0;j<n;j++){const i=shot++%PN,sp=2.4+Math.random()*3.2,dv=new T.Vector3((Math.random()-.5)*.5,(Math.random()-.4)*.5,1).normalize().applyQuaternion(q);dv.x+=.55*(tx>=0?1:-1);dv.y+=.12;pp.set([o.x,o.y,o.z],i*3);pv.set([dv.x*sp,dv.y*sp,dv.z*sp*.6],i*3);pl[i]=.75+Math.random()*.25}}
+ if(a<4){for(let i=0;i<PN;i++)if(pl[i]>0){const f=Math.exp(-dt*2.6);for(let c=0;c<3;c++){pv[i*3+c]*=f;pp[i*3+c]+=pv[i*3+c]*dt}pp[i*3+1]+=dt*.06;pl[i]=Math.max(0,pl[i]-dt*.42)}pg.attributes.position.needsUpdate=pg.attributes.l.needsUpdate=true}
+ R.render(sc,cam);
+ // yozuvlar qismlarga bog'lanadi
+ const lx=por?W*.55:W*.56;[[cap,.62,.5],[pump,.1,.36],[glass,-1.0,1.12],[liq,-1.3,1.02]].forEach(([o,yy,r],i)=>{v3.set(0,yy,0);o.localToWorld(v3);v3.x+=r*sB*.92;v3.project(cam);const X=(v3.x*.5+.5)*W,Y=(.5-v3.y*.5)*H,e=tags[i],k=ss((ex-.55-i*.05)/.25);e.style.opacity=k;e.style.transform=`translate(${lx}px,${Y-13}px)`;e.style.setProperty('--w',Math.max(6,lx-X-14)+'px')});
+ ih.style.opacity=ss((ex-.3)/.4)}
+const main=$('main');function loop(n){requestAnimationFrame(loop);const dt=Math.min(.05,(n-last)/1000);last=n;if(document.hidden||main.getBoundingClientRect().top<0)return;if(low===1&&n>2500){slow=slow*.95+dt*.05;if(slow>.034){low=.62;R.transmissionResolutionScale=.45;size()}}frame(dt)}
+self.__f=frame;frame(.016);cv.classList.add('on');if(!self.__hold)requestAnimationFrame(loop);self.__ok=1;
+}
+</script>
+</body>
+</html>
