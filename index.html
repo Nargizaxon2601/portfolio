@@ -38,7 +38,8 @@ h2{font-size:clamp(30px,4.6vw,52px)}p{margin:0}a{color:inherit}button{font:inher
 .ar{right:max(5vw,18px);bottom:84px;display:flex;gap:10px}.ar button{width:52px;height:52px;border-radius:14px;border:1.5px solid;background:none;font-size:22px;line-height:1}
 #pal{left:0;right:0;bottom:0;display:flex;height:58px}#pal button{flex:1;border:0;padding:0;background:var(--k);position:relative;transition:flex .45s cubic-bezier(.2,.8,.2,1);border-top:3px solid #ffffff40}
 #pal button[aria-current=true]{flex:2.6;border-top-color:#fff}
-@media(max-width:760px){.top nav{display:none}.top p{font-size:15px}.pj{right:18px;width:auto;bottom:72px}.pj .d{font-size:16px;line-height:1.4}.ar{bottom:auto;top:calc(100svh - 372px);left:18px;right:18px;justify-content:space-between;pointer-events:none}.ar button{pointer-events:auto;width:46px;height:46px}.go .b{flex:1;padding:0 12px}.go{margin-top:12px}}
+#fb{left:64%;top:46%;transform:translate(-50%,-50%);width:min(46vw,680px);border-radius:16px;box-shadow:0 24px 60px #0006}#fb.p{width:auto;height:66%;border-radius:28px}
+@media(max-width:760px){.top nav{display:none}#fb{left:50%;top:calc(148px + (100svh - 536px)/2);width:84%}#fb.p{width:auto;height:calc(100svh - 548px)}.top p{font-size:15px}.pj{right:18px;width:auto;bottom:72px}.pj .d{font-size:16px;line-height:1.4}.ar{bottom:auto;top:calc(100svh - 372px);left:18px;right:18px;justify-content:space-between;pointer-events:none}.ar button{pointer-events:auto;width:46px;height:46px}.go .b{flex:1;padding:0 12px}.go{margin-top:12px}}
 </style>
 <section id="st" aria-label="Loyihalar sahnasi">
   <canvas id="gl"></canvas>
@@ -121,9 +122,12 @@ $('#nx').onclick=()=>go(cur+1,1);$('#pr').onclick=()=>go(cur-1,-1);
 addEventListener('keydown',e=>{if(scrollY<innerHeight*.6){if(e.key==='ArrowRight')go(cur+1,1);if(e.key==='ArrowLeft')go(cur-1,-1)}});
 ui();grid();
 
+// 3D ishlamaydigan qurilmalar uchun oddiy surat
+const has3d=(()=>{try{return !!document.createElement('canvas').getContext('webgl2')}catch{return false}})();
+if(!has3d){const m=document.createElement('img');m.id='fb';m.alt='';const f=()=>{m.src=`img/${L[cur].id}.jpg`;m.className=L[cur].dev};$('#st').append(m);onGo=f;f()}
 // ===== 3D sahna =====
-const T=await import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js');
-{
+const T=has3d&&await import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js');
+if(T){
 const cv=$('#gl'),st=$('#st'),R=new T.WebGLRenderer({canvas:cv,antialias:true});R.toneMapping=T.NoToneMapping;
 const S=new T.Scene(),cam=new T.PerspectiveCamera(28,1,.1,60);
 {const e=new T.Scene();e.background=new T.Color(0x4a4650);const b=(x,y,z,w,h,k)=>{const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({color:new T.Color(0xffffff).multiplyScalar(k),side:2}));m.position.set(x,y,z);m.lookAt(0,0,0);e.add(m)};b(-6,2,3,2,8,6);b(6,1,2,1.2,8,5);b(0,8,1,8,3,5);b(0,-7,2,8,2,1);b(0,1,-8,9,5,2);S.environment=new T.PMREMGenerator(R).fromScene(e,.02).texture}
